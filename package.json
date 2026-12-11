@@ -1,0 +1,28 @@
+{
+  "name": "consentpulse-x402",
+  "version": "1.0.0",
+  "description": "Zero-API-key Website Tracking Pixel, Pre-Consent Cookie Leak, CMP & Google Consent Mode v2 Auditor with Tailored Fix Snippets (Remote MCP, CLI, $19 GDPR Kit & x402 Base USDC).",
+  "type": "module",
+  "main": "server.js",
+  "bin": {
+    "consentpulse-x402": "./bin/cli.mjs"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "test": "node test/verify.mjs"
+  },
+  "keywords": [
+    "gdpr-consent-audit",
+    "cookie-consent-scanner",
+    "google-consent-mode-v2",
+    "tracking-pixel-detector",
+    "x402",
+    "mcp",
+    "privacy-compliance"
+  ],
+  "author": "GeWenbo (gewenbo.eth)",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  }
+}
