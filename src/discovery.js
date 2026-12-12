@@ -168,7 +168,10 @@ export function buildOpenApiSpec(baseUrl = CANONICAL_URL) {
         get: {
           operationId: "auditConsentCompliance",
           summary: "Full website tracking, Set-Cookie pre-consent leak & Consent Mode v2 audit ($0.004 Base USDC)",
-          "x-payment-info": { price: "0.004", currency: "USDC", network: "eip155:8453" },
+          "x-payment-info": {
+            protocols: [{ x402: { network: "eip155:8453", asset: "USDC" } }],
+            price: { mode: "fixed", amount: "0.004", currency: "USD" },
+          },
           parameters: [
             { name: "url", in: "query", required: true, schema: { type: "string", format: "uri" } },
           ],
@@ -182,7 +185,10 @@ export function buildOpenApiSpec(baseUrl = CANONICAL_URL) {
         get: {
           operationId: "extractTrackingPixels",
           summary: "22+ analytics/ad pixel & third-party script domain inventory ($0.003 Base USDC)",
-          "x-payment-info": { price: "0.003", currency: "USDC", network: "eip155:8453" },
+          "x-payment-info": {
+            protocols: [{ x402: { network: "eip155:8453", asset: "USDC" } }],
+            price: { mode: "fixed", amount: "0.003", currency: "USD" },
+          },
           parameters: [
             { name: "url", in: "query", required: true, schema: { type: "string", format: "uri" } },
           ],
@@ -196,7 +202,10 @@ export function buildOpenApiSpec(baseUrl = CANONICAL_URL) {
         get: {
           operationId: "generateConsentFixSnippet",
           summary: "Tailored Google Consent Mode v2 & deferred pixel gate JS patch ($0.005 Base USDC)",
-          "x-payment-info": { price: "0.005", currency: "USDC", network: "eip155:8453" },
+          "x-payment-info": {
+            protocols: [{ x402: { network: "eip155:8453", asset: "USDC" } }],
+            price: { mode: "fixed", amount: "0.005", currency: "USD" },
+          },
           parameters: [
             { name: "url", in: "query", required: true, schema: { type: "string", format: "uri" } },
           ],
