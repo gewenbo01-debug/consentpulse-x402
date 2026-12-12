@@ -35,10 +35,73 @@ function buildAccept(amountAtomic, description, resourceUrl) {
 }
 
 export function buildX402Catalog(baseUrl = CANONICAL_URL) {
+  const endpoints = [
+    {
+      method: "GET",
+      url: `${baseUrl}/api/consent/audit`,
+      pricing: "$0.004 USDC (Base)",
+      description: "Full website tracking, Set-Cookie pre-consent leak, CMP & Consent Mode v2 audit with ranked fixes",
+      accepts: buildAccept(
+        PRICING.auditAtomic,
+        "Website tracking, pre-consent cookie leak & Consent Mode v2 audit ($0.004 Base USDC)",
+        `${baseUrl}/api/consent/audit`
+      ),
+    },
+    {
+      method: "GET",
+      url: `${baseUrl}/api/consent/trackers`,
+      pricing: "$0.003 USDC (Base)",
+      description: "Fast 22+ analytics/ad pixel & third-party script domain extractor with CMP detection",
+      accepts: buildAccept(
+        PRICING.trackersAtomic,
+        "Extract website analytics, ad pixels, CMPs & third-party script domains ($0.003 Base USDC)",
+        `${baseUrl}/api/consent/trackers`
+      ),
+    },
+    {
+      method: "GET",
+      url: `${baseUrl}/api/consent/fix-snippet`,
+      pricing: "$0.005 USDC (Base)",
+      description: "Tailored Google Consent Mode v2 + deferred Meta/TikTok gate JS patch for detected tag IDs",
+      accepts: buildAccept(
+        PRICING.fixAtomic,
+        "Generate tailored Google Consent Mode v2 & deferred pixel gate patch ($0.005 Base USDC)",
+        `${baseUrl}/api/consent/fix-snippet`
+      ),
+    },
+    {
+      method: "GET",
+      url: `${baseUrl}/api/sample/audit`,
+      pricing: "FREE",
+      description: "Deterministic pre-consent tracking & GDPR audit sample",
+    },
+    {
+      method: "GET",
+      url: `${baseUrl}/api/sample/trackers`,
+      pricing: "FREE",
+      description: "Deterministic tracking pixel & third-party script inventory sample",
+    },
+    {
+      method: "GET",
+      url: `${baseUrl}/api/sample/fix-snippet`,
+      pricing: "FREE",
+      description: "Deterministic Google Consent Mode v2 patch generator sample",
+    },
+  ];
+
   return {
     version: "x402/2",
     x402Version: 2,
     service: `${SERVICE_NAME} — Website Tracking Pixel, Pre-Consent Cookie Leak & Consent Mode v2 Auditor`,
+    payTo: PAY_TO_ADDRESS,
+    network: "eip155:8453",
+    sampleUrl: `${baseUrl}/api/sample/audit`,
+    resources: [
+      `${baseUrl}/api/consent/audit`,
+      `${baseUrl}/api/consent/trackers`,
+      `${baseUrl}/api/consent/fix-snippet`,
+    ],
+    accepts: endpoints[0].accepts,
     provider: {
       name: SERVICE_NAME,
       description:
@@ -62,59 +125,7 @@ export function buildX402Catalog(baseUrl = CANONICAL_URL) {
         "generate_consent_fix_snippet_paid",
       ],
     },
-    resources: [
-      {
-        method: "GET",
-        url: `${baseUrl}/api/sample/audit`,
-        pricing: "FREE",
-        description: "Deterministic pre-consent tracking & GDPR audit sample",
-      },
-      {
-        method: "GET",
-        url: `${baseUrl}/api/sample/trackers`,
-        pricing: "FREE",
-        description: "Deterministic tracking pixel & third-party script inventory sample",
-      },
-      {
-        method: "GET",
-        url: `${baseUrl}/api/sample/fix-snippet`,
-        pricing: "FREE",
-        description: "Deterministic Google Consent Mode v2 patch generator sample",
-      },
-      {
-        method: "GET",
-        url: `${baseUrl}/api/consent/audit`,
-        pricing: "$0.004 USDC (Base)",
-        description: "Full website tracking, Set-Cookie pre-consent leak, CMP & Consent Mode v2 audit with ranked fixes",
-        accepts: buildAccept(
-          PRICING.auditAtomic,
-          "Website tracking, pre-consent cookie leak & Consent Mode v2 audit ($0.004 Base USDC)",
-          `${baseUrl}/api/consent/audit`
-        ),
-      },
-      {
-        method: "GET",
-        url: `${baseUrl}/api/consent/trackers`,
-        pricing: "$0.003 USDC (Base)",
-        description: "Fast 22+ analytics/ad pixel & third-party script domain extractor with CMP detection",
-        accepts: buildAccept(
-          PRICING.trackersAtomic,
-          "Extract website analytics, ad pixels, CMPs & third-party script domains ($0.003 Base USDC)",
-          `${baseUrl}/api/consent/trackers`
-        ),
-      },
-      {
-        method: "GET",
-        url: `${baseUrl}/api/consent/fix-snippet`,
-        pricing: "$0.005 USDC (Base)",
-        description: "Tailored Google Consent Mode v2 + deferred Meta/TikTok gate JS patch for detected tag IDs",
-        accepts: buildAccept(
-          PRICING.fixAtomic,
-          "Generate tailored Google Consent Mode v2 & deferred pixel gate patch ($0.005 Base USDC)",
-          `${baseUrl}/api/consent/fix-snippet`
-        ),
-      },
-    ],
+    endpoints,
   };
 }
 
